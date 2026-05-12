@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management | Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body style="background: #020617;">
+    <nav class="glass">
+        <div class="logo"><h2>BlogApp <span style="color: var(--primary); font-size: 0.8rem; border: 1px solid var(--primary); padding: 2px 6px; border-radius: 4px; margin-left: 8px;">ADMIN</span></h2></div>
+        <div style="display: flex; align-items: center;">
+            <span style="margin-right: 1.5rem; color: var(--text-muted);"><%= user.email %></span>
+            <img src="<%= user.profileImage || 'https://via.placeholder.com/40' %>" class="avatar-sm" style="border: 2px solid var(--primary);">
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <a href="/" class="sidebar-link"><span>🏠 Home</span></a>
+            <a href="/admin/dashboard" class="sidebar-link"><span>📊 Overview</span></a>
+            <a href="/admin/users" class="sidebar-link active"><span>👥 Users</span></a>
+            <a href="/admin/blogs" class="sidebar-link"><span>✍️ Blogs</span></a>
+            <a href="/admin/categories" class="sidebar-link"><span>📁 Categories</span></a>
+            <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05);">
+                <a href="/api/auth/logout" class="sidebar-link" style="color: var(--danger);"><span>🚪 Logout</span></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <%- include('../../partials/flash-messages') %>
+
+            <header style="margin-bottom: 2.5rem;">
+                <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">User Management</h1>
+                <p style="color: var(--text-muted);">Manage platform users and account permissions.</p>
+            </header>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Identitiy</th>
+                            <th>Email Address</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Joined</th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% users.forEach(u => { %>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center;">
+                                        <img src="<%= u.profileImage || 'https://via.placeholder.com/32' %>" class="avatar-sm" style="margin-right: 1rem;">
+                                        <div style="font-weight: 600;"><%= u.name %></div>
+                                    </div>
+                                </td>
+                                <td><%= u.email %></td>
+                                <td><span class="badge" style="background: rgba(99, 102, 241, 0.1); color: var(--primary);"><%= u.role %></span></td>
+                                <td>
+                                    <% if(u.isBlocked) { %>
+                                        <span class="badge" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">Blocked</span>
+                                    <% } else { %>
+                                        <span class="badge badge-success">Active</span>
+                                    <% } %>
+                                </td>
+                                <td style="color: var(--text-muted); font-size: 0.85rem;"><%= new Date(u.createdAt).toLocaleDateString() %></td>
+                                <td style="text-align: right;">
+                                    <a href="/admin/users/delete/<%= u._id %>" class="btn btn-danger" onclick="return confirm('Permanently delete this user?')" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Delete</a>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

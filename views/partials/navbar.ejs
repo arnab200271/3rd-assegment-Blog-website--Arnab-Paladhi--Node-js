@@ -1,0 +1,87 @@
+<nav class="glass main-nav">
+    <div class="container nav-wrapper">
+        <div class="logo">
+            <a href="/" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                <h2 style="margin: 0; font-size: 1.4rem; letter-spacing: -0.5px;">Blog<span style="color: var(--primary);">App</span></h2>
+            </a>
+        </div>
+        
+        <div class="nav-links">
+            <a href="/" class="nav-link">Home</a>
+            <% if(locals.user) { %>
+                <% if(user.role === 'admin') { %>
+                    <a href="/admin/dashboard" class="nav-link admin-badge">Admin Panel</a>
+                <% } else { %>
+                    <a href="/dashboard" class="nav-link">Dashboard</a>
+                <% } %>
+                <div class="user-profile-nav">
+                    <img src="<%= user.profileImage || 'https://via.placeholder.com/32' %>" class="avatar-xs">
+                    <a href="/api/auth/logout" class="logout-btn">Logout</a>
+                </div>
+            <% } else { %>
+                <a href="/login" class="nav-link">Login</a>
+                <a href="/register" class="btn btn-primary btn-sm">Get Started</a>
+            <% } %>
+        </div>
+    </div>
+</nav>
+
+<style>
+    .main-nav {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .nav-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+    .nav-link {
+        text-decoration: none;
+        color: var(--text-muted);
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+    }
+    .nav-link:hover {
+        color: white;
+    }
+    .admin-badge {
+        color: var(--primary) !important;
+        background: rgba(99, 102, 241, 0.1);
+        padding: 0.4rem 0.8rem;
+        border-radius: 6px;
+    }
+    .user-profile-nav {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding-left: 1.5rem;
+        border-left: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .avatar-xs {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--primary);
+    }
+    .logout-btn {
+        color: #ef4444;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+    .btn-sm {
+        padding: 0.5rem 1.2rem;
+        font-size: 0.9rem;
+    }
+</style>

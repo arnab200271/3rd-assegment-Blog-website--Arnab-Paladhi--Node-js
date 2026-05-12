@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Blog | BlogApp</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo"><h2>BlogApp</h2></div>
+        <div>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 800px;">
+        <div class="card">
+            <h2>Create New Blog</h2>
+            <form id="createBlogForm" enctype="multipart/form-data" style="margin-top: 2rem;">
+                <label>Title</label>
+                <input type="text" name="title" required placeholder="Enter a catchy title">
+                
+                <label>Category</label>
+                <select name="category" required>
+                    <option value="" disabled selected>Select a category</option>
+                    <% if(categories && categories.length > 0) { %>
+                        <% categories.forEach(cat => { %>
+                            <option value="<%= cat._id %>"><%= cat.name %></option>
+                        <% }) %>
+                    <% } else { %>
+                        <option value="" disabled>No categories available</option>
+                    <% } %>
+                </select>
+
+                <label>Featured Image</label>
+                <input type="file" name="image">
+
+                <label>Description</label>
+                <textarea name="description" rows="10" required placeholder="Write your story here..."></textarea>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Publish Blog</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('createBlogForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+
+            const res = await fetch('/api/blogs', {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await res.json();
+            if (result.success) {
+                alert('Blog published successfully!');
+                window.location.href = '/dashboard';
+            } else {
+                alert(result.message);
+            }
+        });
+    </script>
+</body>
+</html>

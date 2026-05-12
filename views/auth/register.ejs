@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | BlogApp</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body style="background: #020617;">
+    <%- include('../partials/navbar') %>
+
+    <div class="container" style="max-width: 500px; margin-top: 4rem; margin-bottom: 4rem;">
+        <div class="card glass">
+            <h2 style="margin-bottom: 2rem; text-align: center; font-size: 2rem;">Join the Community</h2>
+            <form id="registerForm" enctype="multipart/form-data">
+                <label style="display: block; margin-bottom: 0.5rem;">Full Name</label>
+                <input type="text" name="name" required style="width: 100%; margin-bottom: 1.5rem; padding: 0.75rem; border-radius: 0.5rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
+
+                <label style="display: block; margin-bottom: 0.5rem;">Email Address</label>
+                <input type="email" name="email" required style="width: 100%; margin-bottom: 1.5rem; padding: 0.75rem; border-radius: 0.5rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
+
+                <label style="display: block; margin-bottom: 0.5rem;">Password</label>
+                <input type="password" name="password" required style="width: 100%; margin-bottom: 1.5rem; padding: 0.75rem; border-radius: 0.5rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
+
+                <label style="display: block; margin-bottom: 0.5rem;">Profile Image</label>
+                <input type="file" name="profileImage" style="width: 100%; margin-bottom: 2rem; color: var(--text-muted);">
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.8rem; font-weight: 600;">Create Account</button>
+            </form>
+            <p style="margin-top: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+                Already have an account? <a href="/login" style="color: var(--primary); text-decoration: none; font-weight: 500;">Login here</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+
+            const res = await fetch('/api/auth/register', {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await res.json();
+            if (result.status) {
+                alert('Registration successful! Please login.');
+                window.location.href = '/login';
+            } else {
+                alert(result.message);
+            }
+        });
+    </script>
+</body>
+</html>

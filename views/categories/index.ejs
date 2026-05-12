@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category Management | Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body style="background: #020617;">
+    <nav class="glass">
+        <div class="logo"><h2>BlogApp Admin</h2></div>
+        <div>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <a href="/dashboard" class="sidebar-link"><span>📊 Dashboard</span></a>
+            <a href="/users" class="sidebar-link"><span>👥 Manage Users</span></a>
+            <a href="/categories/manage" class="sidebar-link active"><span>📁 Categories</span></a>
+        </aside>
+
+        <main class="main-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1>Category Management</h1>
+                <button onclick="document.getElementById('addCatModal').style.display='flex'" class="btn btn-primary">+ Add Category</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category Name</th>
+                            <th>Description</th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% categories.forEach(cat => { %>
+                            <tr>
+                                <td style="font-weight: 600;"><%= cat.name %></td>
+                                <td style="color: var(--text-muted);"><%= cat.description %></td>
+                                <td style="text-align: right;">
+                                    <button onclick="deleteCategory('<%= cat._id %>')" class="btn btn-danger" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Delete</button>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Simple Modal for Adding Category -->
+    <div id="addCatModal" class="glass" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1000; align-items: center; justify-content: center;">
+        <div class="card" style="width: 400px; background: var(--bg-card);">
+            <h3>Add New Category</h3>
+            <form id="addCatForm" style="margin-top: 1.5rem;">
+                <label>Name</label>
+                <input type="text" name="name" required>
+                <label>Description</label>
+                <textarea name="description" required></textarea>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Create</button>
+                    <button type="button" onclick="document.getElementById('addCatModal').style.display='none'" class="btn" style="flex: 1; background: rgba(255,255,255,0.1); color: white;">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('addCatForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+
+            const res = await fetch('/api/categories', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const result = await res.json();
+            if(result.status) {
+                location.reload();
+            } else {
+                alert(result.message);
+            }
+        });
+
+        async function deleteCategory(id) {
+            if(!confirm('Are you sure?')) return;
+            const res = await fetch(`/api/categories/${id}`, { method: 'DELETE' });
+            if(res.ok) location.reload();
+        }
+    </script>
+</body>
+</html>
